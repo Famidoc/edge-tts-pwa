@@ -1,0 +1,18 @@
+{
+  "name": "Edge TTS 語音合成工作坊",
+  "short_name": "EdgeTTS",
+  "description": "純前端免金鑰文字轉語音 PWA，支援微軟多國擬真聲線、台灣男女聲、自訂音調語速與 MP3 下載",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0f19",
+  "theme_color": "#1e293b",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

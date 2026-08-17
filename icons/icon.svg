@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="50%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#090d16" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#c084fc" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Card -->
+  <rect width="512" height="512" rx="110" fill="url(#bgGrad)" />
+  <rect width="504" height="504" x="4" y="4" rx="106" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="4" />
+
+  <!-- Central Sound Wave / Speech Graphic -->
+  <g transform="translate(100, 110)">
+    <!-- Speech Bubble Outline -->
+    <path d="M 156 30 C 70 30 0 95 0 175 C 0 220 22 260 58 288 L 40 350 L 110 320 C 125 324 140 326 156 326 C 242 326 312 261 312 175 C 312 95 242 30 156 30 Z" 
+          fill="rgba(30, 41, 59, 0.7)" 
+          stroke="url(#accentGrad)" 
+          stroke-width="8" />
+
+    <!-- Audio Waveform Bars Inside Bubble -->
+    <g fill="url(#waveGrad)">
+      <rect x="75" y="150" width="12" height="50" rx="6" />
+      <rect x="105" y="120" width="12" height="110" rx="6" />
+      <rect x="135" y="90" width="12" height="170" rx="6" />
+      <rect x="165" y="110" width="12" height="130" rx="6" />
+      <rect x="195" y="130" width="12" height="90" rx="6" />
+      <rect x="225" y="155" width="12" height="40" rx="6" />
+    </g>
+  </g>
+</svg>

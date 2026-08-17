@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Edge TTS 語音合成工作坊 - 免費高音質 PWA</title>
+  <meta name="description" content="純前端微軟 Edge TTS 文字轉語音工具，支援台灣繁體中文、多國語言、男女聲、自訂音調語速與 MP3 下載，100% 免費免 API Key。">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="EdgeTTS">
+
+  <!-- PWA Manifest & Icons -->
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon.svg">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <!-- Top App Navigation -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-icon">
+        <img src="./icons/icon.svg" alt="Edge TTS Logo" width="32" height="32">
+      </div>
+      <div class="brand-title">
+        Edge TTS 工作坊
+        <span class="brand-badge">PWA • 免 Key</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="btnInstallPwa" class="btn-pwa" title="安裝到電腦或手機桌面">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+        </svg>
+        安裝 App
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Application Workspace -->
+  <main class="app-main">
+    
+    <!-- Left Column: Voice & Audio Tuning Settings -->
+    <aside class="settings-sidebar">
+      
+      <!-- Voice Selector Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/>
+              <path d="M19 10v2a7 7 0 01-14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="23"/>
+              <line x1="8" y1="23" x2="16" y2="23"/>
+            </svg>
+            語音角色設定
+          </h2>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="languageFilter">地區與語言</label>
+          <select id="languageFilter" class="input-select"></select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">性別篩選</label>
+          <div class="filter-pills">
+            <button class="pill-btn active" data-gender="all">全部</button>
+            <button class="pill-btn" data-gender="female">女聲</button>
+            <button class="pill-btn" data-gender="male">男聲</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="voiceSearch">搜尋角色 / 特色</label>
+          <input type="text" id="voiceSearch" class="input-text" placeholder="例如：曉臻、雲哲、Jenny...">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">選擇聲線清單</label>
+          <div id="voiceListBox" class="voice-list-box"></div>
+        </div>
+      </div>
+
+      <!-- Audio Parameter Tuning Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="4" y1="21" x2="4" y2="14"/>
+              <line x1="4" y1="10" x2="4" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12" y2="3"/>
+              <line x1="20" y1="21" x2="20" y2="16"/>
+              <line x1="20" y1="12" x2="20" y2="3"/>
+              <line x1="1" y1="14" x2="7" y2="14"/>
+              <line x1="9" y1="8" x2="15" y2="8"/>
+              <line x1="17" y1="16" x2="23" y2="16"/>
+            </svg>
+            聲音參數微調
+          </h2>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">
+            <span>語速 (Speed)</span>
+            <span id="rateValue" class="form-value">1.0x</span>
+          </div>
+          <div class="slider-container">
+            <input type="range" id="rateSlider" min="0.5" max="2.0" step="0.1" value="1.0">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">
+            <span>音調 (Pitch / 年齡感)</span>
+            <span id="pitchValue" class="form-value">+0Hz</span>
+          </div>
+          <div class="slider-container">
+            <input type="range" id="pitchSlider" min="-50" max="50" step="5" value="0">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">
+            <span>音量 (Volume)</span>
+            <span id="volumeValue" class="form-value">100%</span>
+          </div>
+          <div class="slider-container">
+            <input type="range" id="volumeSlider" min="0" max="100" step="5" value="100">
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- Right Column: Text Input, Player & Export -->
+    <section class="main-content">
+      
+      <!-- Text Input & Generation Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+              <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+            </svg>
+            文字輸入
+          </h2>
+          <div id="selectedVoiceBadge" class="brand-badge">載入中...</div>
+        </div>
+
+        <div class="text-editor-container">
+          <div class="textarea-wrapper">
+            <textarea id="textInput" class="text-input" placeholder="請在此輸入或貼上要轉成語音的文字內容..."></textarea>
+          </div>
+
+          <div class="text-editor-toolbar">
+            <div class="sample-chips">
+              <span class="chip-label">範例文本：</span>
+              <button class="chip" data-sample="news">新聞播報</button>
+              <button class="chip" data-sample="dialogue">日常對話</button>
+              <button class="chip" data-sample="story">故事引言</button>
+              <button class="chip" data-sample="english">English Demo</button>
+            </div>
+            <div class="editor-actions">
+              <span class="char-counter"><span id="charCount">0</span> 字</span>
+              <button id="btnPaste" class="tool-btn" title="貼上剪貼簿">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+                貼上
+              </button>
+              <button id="btnClear" class="tool-btn" title="清空文字">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+                清空
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-bar">
+          <button id="btnSynthesize" class="btn-primary">
+            <span id="spinner" class="spinner"></span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/>
+            </svg>
+            開始轉換並試聽
+          </button>
+          
+          <button id="btnDownload" class="btn-secondary" disabled>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            下載 MP3
+          </button>
+        </div>
+
+        <!-- Status Banner -->
+        <div id="statusBanner" class="status-banner">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span id="statusMessage">準備就緒</span>
+        </div>
+
+      </div>
+
+      <!-- Real-time Audio Player & Waveform Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polygon points="10 8 16 12 10 16 10 8"/>
+            </svg>
+            音訊播放與動態頻譜
+          </h2>
+        </div>
+
+        <div class="player-container">
+          <div class="visualizer-wrapper">
+            <canvas id="waveformCanvas"></canvas>
+          </div>
+
+          <div class="audio-controls-row">
+            <button id="btnPlayPause" class="btn-play-pause" title="播放 / 暫停">
+              <svg id="playIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <svg id="pauseIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            </button>
+
+            <div class="progress-container">
+              <div id="progressBarBg" class="progress-bar-bg">
+                <div id="progressBarFill" class="progress-bar-fill"></div>
+              </div>
+              <div class="time-display">
+                <span id="currentTimeDisplay">00:00</span>
+                <span id="durationDisplay">00:00</span>
+              </div>
+            </div>
+          </div>
+
+          <audio id="audioElement" preload="auto"></audio>
+        </div>
+      </div>
+
+      <!-- History Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            近期轉換紀錄
+          </h2>
+          <button id="btnClearHistory" class="tool-btn" title="清除所有紀錄">清空紀錄</button>
+        </div>
+        <div id="historyList" class="history-list">
+          <div class="empty-state">尚無轉換紀錄</div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- App Footer -->
+  <footer class="app-footer">
+    <p>Edge TTS 語音合成工作坊 • 100% 純前端免伺服器架構 • 支援 GitHub Pages 部署與 PWA 安裝</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="./js/voices.js"></script>
+  <script src="./js/edge-tts.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
