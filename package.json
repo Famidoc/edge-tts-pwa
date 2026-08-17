@@ -1,0 +1,19 @@
+{
+  "name": "edge-tts-pwa",
+  "version": "1.1.0",
+  "description": "Microsoft Edge Neural TTS PWA Workshop",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "edge-tts",
+    "pwa",
+    "text-to-speech",
+    "tts",
+    "azure-neural-tts"
+  ],
+  "author": "Famidoc Chang",
+  "license": "MIT"
+}

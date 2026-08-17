@@ -33,6 +33,21 @@
 
 ---
 
+## 💻 本地快速啟動（支援所有瀏覽器）
+
+若在本地電腦執行，專案內建極簡 0 相依性 Node.js 伺服器：
+
+```bash
+# 啟動伺服器
+npm start
+# 或直接執行
+node server.js
+```
+
+啟動後請在瀏覽器開啟：`http://localhost:3000`
+
+---
+
 ## 📁 專案檔案結構
 
 ```
@@ -40,11 +55,13 @@ edge-tts-pwa/
 ├── index.html          # 主頁面
 ├── manifest.json       # PWA 設定檔
 ├── sw.js               # Service Worker 離線快取
+├── server.js           # 本地伺服器與跨瀏覽器代理 (0 外部套件)
+├── package.json        # 專案資訊與啟動指令 (npm start)
 ├── css/
 │   └── style.css       # 現代深色質感設計系統
 ├── js/
 │   ├── voices.js       # 多國語言與台灣男女聲資料庫
-│   ├── edge-tts.js     # 純前端 WebSocket Edge TTS 通訊引擎
+│   ├── edge-tts.js     # 純前端 WebSocket / Proxy 雙引擎 TTS
 │   └── app.js          # 主應用控制器、播放器與頻譜
 ├── icons/
 │   └── icon.svg        # 應用程式向量圖示
