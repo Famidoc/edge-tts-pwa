@@ -7,9 +7,9 @@
 
 class EdgeTTSClient {
   constructor() {
-    this.TRUSTED_TOKEN = '6A5AA1D4EAFF4E9FB37E23D68491D6F4';
+    this.TRUSTED_TOKEN = (typeof SecMsGecV2 !== 'undefined' && SecMsGecV2.TRUSTED_CLIENT_TOKEN) || '6A5AA1D4EAFF4E9FB37E23D68491D6F4';
     this.WS_ENDPOINT = 'wss://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1';
-    this.SEC_MS_GEC_VERSION = '1-143.0.3650.75';
+    this.SEC_MS_GEC_VERSION = (typeof SecMsGecV2 !== 'undefined' && SecMsGecV2.SEC_MS_GEC_VERSION) || '2-143.0.3650.75';
     this.WIN_EPOCH = 11644473600n;
   }
 
@@ -25,25 +25,16 @@ class EdgeTTSClient {
   }
 
   /**
-   * 計算微軟要求的動態 Sec-MS-GEC 安全簽章 Token
+   * 計算微軟要求的動態 Sec-MS-GEC v2 安全簽章 Token
    */
   async generateSecMsGec() {
     try {
-      const nowUnixSeconds = BigInt(Math.floor(Date.now() / 1000));
-      // 轉換為 Windows File Time (100 奈秒)
-      let ticks = nowUnixSeconds + this.WIN_EPOCH;
-      // 每 300 秒 (5分鐘) 向下取整
-      ticks -= (ticks % 300n);
-      ticks = ticks * 10000000n;
-      const strToHash = `${ticks}${this.TRUSTED_TOKEN}`;
-
-      const encoder = new TextEncoder();
-      const data = encoder.encode(strToHash);
-      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+      if (typeof SecMsGecV2 !== 'undefined' && typeof SecMsGecV2.generateSecMsGecV2 === 'function') {
+        return SecMsGecV2.generateSecMsGecV2();
+      }
+      return '';
     } catch (e) {
-      console.warn('Crypto.subtle digest error:', e);
+      console.warn('SecMsGecV2 calculation error:', e);
       return '';
     }
   }

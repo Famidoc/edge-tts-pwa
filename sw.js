@@ -1,8 +1,9 @@
-const CACHE_NAME = 'edge-tts-pwa-v1';
+const CACHE_NAME = 'edge-tts-pwa-v2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './css/style.css',
+  './js/sec-ms-gec-v2.js',
   './js/voices.js',
   './js/edge-tts.js',
   './js/app.js',

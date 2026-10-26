@@ -9,12 +9,12 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
+const { generateSecMsGecV2, SEC_MS_GEC_VERSION } = require('./js/sec-ms-gec-v2.js');
+
 const PORT = process.env.PORT || 3000;
 const PUBLIC_DIR = __dirname;
 
 const TRUSTED_TOKEN = '6A5AA1D4EAFF4E9FB37E23D68491D6F4';
-const SEC_MS_GEC_VERSION = '1-143.0.3650.75';
-const WIN_EPOCH = 11644473600;
 
 // MIME 類型對照表
 const MIME_TYPES = {
@@ -30,12 +30,7 @@ const MIME_TYPES = {
 };
 
 function getSecMsGec() {
-  const nowUnix = Math.floor(Date.now() / 1000);
-  let ticks = nowUnix + WIN_EPOCH;
-  ticks -= (ticks % 300);
-  ticks = BigInt(ticks) * 10000000n;
-  const strToHash = `${ticks}${TRUSTED_TOKEN}`;
-  return crypto.createHash('sha256').update(strToHash, 'ascii').digest('hex').toUpperCase();
+  return generateSecMsGecV2();
 }
 
 function getMuid() {
