@@ -1,4 +1,4 @@
-const CACHE_NAME = 'edge-tts-pwa-v2';
+const CACHE_NAME = 'edge-tts-pwa-v3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
